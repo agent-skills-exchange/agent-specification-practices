@@ -4,13 +4,163 @@
     {
       "name": "dfm-assembly",
       "repository": "https://github.com/agent-skills-exchange/agent-enclosure-workflow",
-      "commit": "15e19e243cde5e2ed681583264ecc6447a317251",
+      "commit": "dd64eddccadfa734ac820bf8c7d677860a79bbf7",
       "path": "skills/dfm-assembly/SKILL.md",
       "license": "GPL-3.0-only",
       "optional": true,
       "trigger": "Enclosure assembly in the requested review scope",
       "vendored": false,
-      "support": "Public procedural source accepted; no project geometry or runtime qualification implied."
+      "support": "Public procedural source accepted; no project geometry or runtime qualification implied.",
+      "recovery": "complete-repository-at-commit",
+      "required_when": "Enclosure assembly is in the requested review scope; missing full source or required phase evidence blocks that phase.",
+      "package_install_claim": false,
+      "files": [
+        {
+          "path": ".github/workflows/validate.yml",
+          "sha256": "bc71282bce13f0f36c0a3665afa044a69fa8355fc27f77fb64fb00fcedaa726d",
+          "size": 788
+        },
+        {
+          "path": ".gitignore",
+          "sha256": "6feaded4e28ea86e001a6751b4e3d960e8b7c31b9616ff9936b79297086e809b",
+          "size": 23
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256": "d05cf58098f54d81e5900a67134c08da57b4de54d051e40df5047d8febb61326",
+          "size": 1088
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "size": 35149
+        },
+        {
+          "path": "README.md",
+          "sha256": "ee8f41b7de6173377c356ae663a94fb11e0f9980aab88f481d5c15a663f82b57",
+          "size": 2608
+        },
+        {
+          "path": "dependencies.json",
+          "sha256": "3eac38d8cea65c6ba25cd794c77c6245cdbb6dbd31e5ea679f8a83c39af3dcbc",
+          "size": 1125
+        },
+        {
+          "path": "docs/adapter-contract.md",
+          "sha256": "906739e0580751a234d5dc8f0f7d486b181fdd251083b070ea0329bc4dd032af",
+          "size": 3932
+        },
+        {
+          "path": "scripts/validate-marketplace.py",
+          "sha256": "09a9c8d91f708c9ac52118520dfb375112ab562b9c34973f8214f114875f7820",
+          "size": 2483
+        },
+        {
+          "path": "skills/design-share-3d/SKILL.md",
+          "sha256": "61a39de27443720b9ff2f6329c83d1c23771abee68a72b7612d3f17e4e305d76",
+          "size": 3221
+        },
+        {
+          "path": "skills/design-share-3d/dependencies.json",
+          "sha256": "6e07598acf5b2df18d64246f60b13c3a47851d2c7c5be9118a417efccb86ea70",
+          "size": 539
+        },
+        {
+          "path": "skills/design-share-3d/project-contract.json",
+          "sha256": "058a1e6f66bf523b104befeed6ed30eb11e09871ca83a9ccfcbf88478cba937a",
+          "size": 1245
+        },
+        {
+          "path": "skills/design-share-3d/reference.md",
+          "sha256": "19a7fec2140fed62c5d73dc1a8cbe4d225d337b1855a8d55fa9ba1a431f3c659",
+          "size": 1741
+        },
+        {
+          "path": "skills/dfm-assembly/SKILL.md",
+          "sha256": "49429643e721cda7e316fd35537451fd1015ac7b922233aa37a73c6e11f43bbd",
+          "size": 2284
+        },
+        {
+          "path": "skills/dfm-assembly/dependencies.json",
+          "sha256": "6e07598acf5b2df18d64246f60b13c3a47851d2c7c5be9118a417efccb86ea70",
+          "size": 539
+        },
+        {
+          "path": "skills/dfm-assembly/project-contract.json",
+          "sha256": "058a1e6f66bf523b104befeed6ed30eb11e09871ca83a9ccfcbf88478cba937a",
+          "size": 1245
+        },
+        {
+          "path": "skills/dfm-assembly/reference.md",
+          "sha256": "a8c9ec5707205863d525b18d5fdc5cd335c4313eb1483eecbf90dbc8455f7296",
+          "size": 1061
+        },
+        {
+          "path": "skills/enclosure-cad/SKILL.md",
+          "sha256": "300ca4597c630809778bfea8325d23676439722800c23826f49e37018ec8cee1",
+          "size": 3083
+        },
+        {
+          "path": "skills/enclosure-cad/dependencies.json",
+          "sha256": "6e07598acf5b2df18d64246f60b13c3a47851d2c7c5be9118a417efccb86ea70",
+          "size": 539
+        },
+        {
+          "path": "skills/enclosure-cad/project-contract.json",
+          "sha256": "4c16614b011ac0c4a5af9136c353f6bf34b3822f2d2804eb3b80963fb510e045",
+          "size": 1492
+        },
+        {
+          "path": "skills/enclosure-cad/reference.md",
+          "sha256": "3c7890a994e6e132ae6d7c36b04ab62a1023dd896a695e341c4c1340ea76c31b",
+          "size": 1173
+        },
+        {
+          "path": "skills/enclosure-product-loop/SKILL.md",
+          "sha256": "dae25b6aafd4487e40b5f04a8512371c594256d5c8ca523550c56b4604dcd3d5",
+          "size": 3394
+        },
+        {
+          "path": "skills/enclosure-product-loop/dependencies.json",
+          "sha256": "6e07598acf5b2df18d64246f60b13c3a47851d2c7c5be9118a417efccb86ea70",
+          "size": 539
+        },
+        {
+          "path": "skills/enclosure-product-loop/project-contract.json",
+          "sha256": "a27d0b552bc3d9453c528fd4daf4cbde79bc26e54e8b19d8da074b5fe4fd2be7",
+          "size": 1709
+        },
+        {
+          "path": "skills/enclosure-product-loop/reference.md",
+          "sha256": "b58ca371067740a70f97ebefe6aedd470a7156c83705218172b9596b3e1701c1",
+          "size": 1938
+        },
+        {
+          "path": "skills/enclosure-verify/SKILL.md",
+          "sha256": "94c11720af3131f4b1faf1d04696b41b16103f97e468b9177951222c29f48a25",
+          "size": 2542
+        },
+        {
+          "path": "skills/enclosure-verify/dependencies.json",
+          "sha256": "6e07598acf5b2df18d64246f60b13c3a47851d2c7c5be9118a417efccb86ea70",
+          "size": 539
+        },
+        {
+          "path": "skills/enclosure-verify/project-contract.json",
+          "sha256": "3fdbc0654a6f0140667a73734e49a273113d618c84304de30e103650d52623d9",
+          "size": 1261
+        },
+        {
+          "path": "skills/enclosure-verify/reference.md",
+          "sha256": "01096c296b4b7b4d832125417fd6dead0ec0a5d17668700bad606d4bd907d766",
+          "size": 4615
+        },
+        {
+          "path": "tests/test_package.py",
+          "sha256": "0cb85ba22bd4b916b6d90fdc8602ca7225faff9433c900d2a62cc18cdce0e17e",
+          "size": 11996
+        }
+      ]
     }
   ]
 }

@@ -8,6 +8,10 @@ metadata:
 
 # Hardware specification review
 
+Read the [project contract](project-contract.json) for required phase references,
+source recovery and project-adapter evidence. These are procedural source links,
+not standalone package-install declarations.
+
 **Need-band:** safety — expose engineering and delivery risks before committing to a build.
 
 Review the specification as a critical engineering reviewer, not its advocate.
@@ -117,7 +121,7 @@ for requirements, component/BOM qualification, lifecycle and the exact
 pre-manufacture gate. Specification review alone never clears manufacture.
 
 When enclosure assembly is within scope, consult the optional pinned
-[dfm-assembly](https://github.com/agent-skills-exchange/agent-enclosure-workflow/blob/15e19e243cde5e2ed681583264ecc6447a317251/skills/dfm-assembly/SKILL.md)
+[dfm-assembly](https://github.com/agent-skills-exchange/agent-enclosure-workflow/blob/dd64eddccadfa734ac820bf8c7d677860a79bbf7/skills/dfm-assembly/SKILL.md)
 owner rather than copying that implementation. The immutable source is declared
 in [upstream lock](../../upstream.lock.json). Host hardware, compliance and
 production controls remain separate; these references do not broaden review or

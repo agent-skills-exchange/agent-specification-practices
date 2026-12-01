@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = {"specification-document", "hardware-specification-review"}
-PIN = "15e19e243cde5e2ed681583264ecc6447a317251"
+PIN = "dd64eddccadfa734ac820bf8c7d677860a79bbf7"
 REPOSITORY = "https://github.com/agent-skills-exchange/agent-enclosure-workflow"
 UPSTREAM_PATH = "skills/dfm-assembly/SKILL.md"
 PRIVATE = re.compile(r"/home/|/data_drive/|file://|192\.168\.|"
@@ -81,18 +81,25 @@ def validate(root):
         manifest = load(path)
         if manifest["schema_version"] != 1 or manifest["features"] != ["guidance"]:
             raise ValueError("unsupported runtime claim")
-        for key in ("hosts", "software", "network", "credentials"):
+        for key in ("hosts", "software", "skills", "network", "credentials", "lockfiles"):
             if manifest[key]:
                 raise ValueError("unreviewed execution dependency")
-        for target in manifest["references"] + manifest["lockfiles"]:
-            local(root, path, target)
-        adapter = manifest["project_adapter_contract"]
-        local(root, path, adapter["path"])
+        project_path = entry.parent / "project-contract.json"
+        project = load(project_path)
+        for target in project["references"] + project["source_locks"]:
+            local(root, project_path, target)
+        adapter = project["project_adapter_contract"]
+        local(root, project_path, adapter["path"])
         if adapter["bundled"] is not False or "blocks" not in adapter["required_for"]:
             raise ValueError("missing fail-closed unbundled-adapter contract")
-        for dependency in manifest["skills"]:
+        expected_names = NAMES - {name}
+        if name == "hardware-specification-review":
+            expected_names = expected_names | {"dfm-assembly"}
+        if {item["name"] for item in project["phase_links"]} != expected_names:
+            raise ValueError("missing/changed phase relationship")
+        for dependency in project["phase_links"]:
             if dependency["source"] == "same-repository":
-                target = local(root, path, dependency["path"])
+                target = local(root, project_path, dependency["path"])
                 if dependency["name"] not in NAMES or target.parent.name != dependency["name"]:
                     raise ValueError("wrong sibling owner")
             elif dependency["source"] == "upstream":
@@ -107,6 +114,16 @@ def validate(root):
         raise ValueError("upstream lock mismatch")
     if lock[0]["vendored"] is not False or lock[0]["license"] != "GPL-3.0-only":
         raise ValueError("unreviewed vendoring/licence")
+    if lock[0]["recovery"] != "complete-repository-at-commit" or lock[0]["package_install_claim"] is not False:
+        raise ValueError("false standalone installation claim")
+    files = lock[0]["files"]
+    if len({item["path"] for item in files}) != len(files):
+        raise ValueError("duplicate recovery source")
+    for item in files:
+        if not re.fullmatch(r"[a-f0-9]{64}", item["sha256"]) or type(item["size"]) is not int or item["size"] < 0:
+            raise ValueError("invalid source identity")
+    if not {UPSTREAM_PATH, "LICENSE", "docs/adapter-contract.md", "skills/dfm-assembly/project-contract.json"}.issubset({item["path"] for item in files}):
+        raise ValueError("incomplete source recovery contract")
     return len(NAMES)
 
 
@@ -185,7 +202,7 @@ class PackageTests(unittest.TestCase):
         self.fails()
 
     def test_manifest_upstream_drift(self):
-        self.change("skills/hardware-specification-review/dependencies.json", PIN, "0" * 40)
+        self.change("skills/hardware-specification-review/project-contract.json", PIN, "0" * 40)
         self.fails()
 
     def test_lock_drift(self):
@@ -193,7 +210,21 @@ class PackageTests(unittest.TestCase):
         self.fails()
 
     def test_no_false_bundling(self):
-        self.change("skills/specification-document/dependencies.json", '"bundled": false', '"bundled": true')
+        self.change("skills/specification-document/project-contract.json", '"bundled": false', '"bundled": true')
+        self.fails()
+
+    def test_missing_phase_relationship(self):
+        path = self.root / "skills/hardware-specification-review/project-contract.json"
+        project = load(path)
+        project["phase_links"].pop()
+        path.write_text(json.dumps(project))
+        self.fails()
+
+    def test_missing_recovery_dependency(self):
+        path = self.root / "upstream.lock.json"
+        lock = load(path)
+        lock["dependencies"][0]["files"] = [item for item in lock["dependencies"][0]["files"] if item["path"] != "docs/adapter-contract.md"]
+        path.write_text(json.dumps(lock))
         self.fails()
 
     def test_no_added_credentials(self):
