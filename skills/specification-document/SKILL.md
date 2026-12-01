@@ -8,6 +8,10 @@ metadata:
 
 # Controlled specification documents
 
+Read the [project contract](project-contract.json) for required phase references,
+source recovery and project-adapter evidence. These are procedural source links,
+not standalone package-install declarations.
+
 Use a versioned editable source as canonical and a collaborator document as its
 registered mirror. Keep one permanent mirror ID per Document ID unless the owner
 explicitly approves replacement. No publication, sharing, comment mutation or
