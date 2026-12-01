@@ -1,0 +1,18 @@
+{
+  "format": "agent-skill-collection-v1",
+  "status": "source-index",
+  "skills": {
+    "specification-document": {
+      "manifest": "skills/specification-document/dependencies.json"
+    },
+    "hardware-specification-review": {
+      "manifest": "skills/hardware-specification-review/dependencies.json"
+    }
+  },
+  "development": {
+    "python": ">=3.11",
+    "dependencies": "standard-library-only"
+  },
+  "license": "GPL-3.0-only",
+  "runtime_claim": "Procedural guidance only; project renderer/publisher and hardware qualification are not bundled."
+}

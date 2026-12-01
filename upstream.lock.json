@@ -1,0 +1,16 @@
+{
+  "format": "review-candidate-upstream-lock-v1",
+  "dependencies": [
+    {
+      "name": "dfm-assembly",
+      "repository": "https://github.com/agent-skills-exchange/agent-enclosure-workflow",
+      "commit": "15e19e243cde5e2ed681583264ecc6447a317251",
+      "path": "skills/dfm-assembly/SKILL.md",
+      "license": "GPL-3.0-only",
+      "optional": true,
+      "trigger": "Enclosure assembly in the requested review scope",
+      "vendored": false,
+      "support": "Public procedural source accepted; no project geometry or runtime qualification implied."
+    }
+  ]
+}
